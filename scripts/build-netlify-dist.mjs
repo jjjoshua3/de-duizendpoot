@@ -1,8 +1,9 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 
-const root = "/workspace";
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const staticDir = join(root, ".vercel/output/static");
 const origin = "http://127.0.0.1:8081";
@@ -31,7 +32,7 @@ const routes = [
 
 function startPreview() {
   return new Promise((resolve, reject) => {
-    const child = spawn("npm", ["run", "preview:restart"], {
+    const child = spawn(process.execPath, ["scripts/preview.mjs", "restart"], {
       cwd: root,
       stdio: "inherit",
     });

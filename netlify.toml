@@ -1,5 +1,7 @@
 [build]
-  command = "npm run build:netlify"
+  # dist/ is already built and committed. Do not rebuild it here:
+  # that step starts a local preview server, which Netlify cannot spawn.
+  command = "node scripts/netlify-publish.mjs"
   publish = "dist"
 
 [build.environment]
